@@ -123,9 +123,9 @@ button { touch-action: manipulation; }
 {
 /* ==================== CHARAKTER: nur diesen Block ersetzen ==================== */
 const C = {
-  name: 'Hali', sub: 'Hali Haid’un, Hochelf, Druide Stufe 3, Clan des Ozeans',
+  name: 'Hali', sub: 'Hali Haid’un, Hochelf, Ozean-Druidin Stufe 3',
   key: 'hali-assistent',   // Speicherplatz im Browser, muss pro Charakter anders sein
-  hp: 20,                  // maximale Trefferpunkte
+  hp: 22,                  // maximale Trefferpunkte
   hd: [3, '1W8−1'],        // Trefferwürfel: Anzahl, Wurf pro Würfel
   dc: 13,                  // Zauber-SG, 0 = kann nicht zaubern
   grapple: 11,             // SG beim Packen: 8 + Übungsbonus + Stärke
@@ -218,17 +218,22 @@ const OWN = {
     { n:'Flamme werfen', s:'W20+5 zum Treffen, 1W8 Feuerschaden. Bis 18 m.', x:'Geht nur, wenn du vorher Flammen erzeugen gewirkt hast. Steht ein Gegner direkt neben dir, hast du beim Werfen Nachteil.' },
     { n:'Kampfstab', s:'W20+3 zum Treffen, 1W6+1 Schaden. Gegner muss neben dir stehen.', x:'Wuchtschaden. Mit beiden Händen sind es 1W8+1, aber dann kannst du den Schild nicht halten und deine Rüstungsklasse ist nur 14.' },
     { n:'Sichel', s:'W20+3 zum Treffen, 1W4+1 Schaden. Gegner muss neben dir stehen.', x:'Hiebschaden. Der Kampfstab macht mehr Schaden, und deine Zaubertricks treffen besser: W20+5.' },
-    { n:'Biss als Wolf', s:'W20+4 zum Treffen, 1W6+2 Schaden. Wirft Gegner um.', x:'Nur in Wolfsgestalt. Stichschaden, und ein Ziel bis Menschengröße liegt danach am Boden. Du hast Vorteil, wenn ein kampffähiger Freund direkt neben dem Ziel steht.' },
-    { n:'Huftritt als Reitpferd', s:'W20+5 zum Treffen, 1W8+3 Schaden.', x:'Nur in Pferdegestalt. Wuchtschaden, der Gegner muss neben dir stehen.' }
+    { n:'Biss als Würgeschlange', s:'W20+4 zum Treffen, 1W8+2 Schaden.', x:'Nur in Schlangengestalt. Stichschaden, der Gegner muss neben dir stehen.' },
+    { n:'Umschlingen als Würgeschlange', en:'Constrict', s:'Gegner würfelt Stärke gegen 12, sonst 3W4 Schaden und gepackt.', x:'Nur in Schlangengestalt, statt des Bisses. Wähle ein Ziel bis Menschengröße direkt neben dir, das du siehst. Misslungen: 3W4 Wuchtschaden, und es ist gepackt. Zum Befreien muss es gegen 12 würfeln. Geschafft: nichts passiert.' },
+    { n:'Zange als Riesenkrebs', s:'W20+3 zum Treffen, 1W6+1 Schaden. Hält Gegner fest.', x:'Nur in Krebsgestalt. Wuchtschaden, und ein Ziel bis Menschengröße ist danach gepackt. Zum Befreien muss es gegen 11 würfeln. Du hast zwei Zangen, jede kann eine Kreatur halten.' },
+    { n:'Biss als Riesenfrosch', s:'W20+3 zum Treffen, 1W6+2 Schaden. Hält Gegner fest.', x:'Nur in Froschgestalt. Stichschaden, und ein Ziel bis Menschengröße ist danach gepackt. Zum Befreien muss es gegen 11 würfeln.' },
+    { n:'Verschlingen als Riesenfrosch', en:'Swallow', s:'Ein kleines Ziel schlucken, das du schon gepackt hast.', x:'Nur in Froschgestalt. Das Ziel darf höchstens klein sein, etwa wie ein Goblin. Im Bauch ist es blind und festgesetzt, und niemand von außen kann es treffen. Am Ende deines nächsten Zugs nimmt es 2W4 Säureschaden. Überlebt es, spuckst du es aus und es liegt am Boden. Solange es im Bauch ist, kannst du nicht beißen.' }
   ],
   b: [
-    { id:'shape', n:'Tiergestalt', en:'Wild Shape', s:'Wolf, Reitpferd, Ratte oder Spinne, bis zu 1 Stunde.', res:'wild', say:'Du bist ein Tier und hast 3 zusätzliche TP. Zieh Schaden zuerst davon ab.', x:'Du bekommst 3 zusätzliche Trefferpunkte. Zieh Schaden zuerst davon ab und trag links nur den Rest ein. Deine eigenen TP, dein Wissen und deine Fertigkeiten behältst du, sprechen kannst du auch. Rüstungsklasse, Bewegung und Angriffe kommen vom Tier. Zaubern geht nicht, aber ein laufender Konzentrationszauber bleibt. Was jedes Tier kann, steht im Reiter Regeln.' },
+    { id:'shape', n:'Tiergestalt', en:'Wild Shape', s:'Krake, Riesenkrebs, Riesenfrosch oder Würgeschlange, bis zu 1 Stunde.', res:'wild', say:'Du bist ein Tier und hast 3 zusätzliche TP. Zieh Schaden zuerst davon ab.', x:'Du bekommst 3 zusätzliche Trefferpunkte. Zieh Schaden zuerst davon ab und trag links nur den Rest ein. Deine eigenen TP, dein Wissen und deine Fertigkeiten behältst du, sprechen kannst du auch. Rüstungsklasse, Bewegung und Angriffe kommen vom Tier. Zaubern geht nicht, aber ein laufender Konzentrationszauber bleibt. Was jedes Tier kann, steht im Reiter Regeln.' },
     { n:'Zurückverwandeln', s:'Du beendest die Tiergestalt.', x:'Es passiert von selbst, wenn die Stunde um ist oder du handlungsunfähig wirst, zum Beispiel bei 0 TP.' },
     { id:'wrath', n:'Zorn des Meeres', en:'Wrath of the Sea', s:'Gischt um dich: 3W6 Kälteschaden und wegstoßen.', res:'wild', say:'Gischt umgibt dich 10 Minuten lang. Ein Gegner neben dir würfelt Konstitution gegen 13, sonst 3W6 Kälteschaden.', x:'Kostet eine Anwendung Tiergestalt und hält 10 Minuten. Wähle sofort eine Kreatur, die du siehst und die höchstens 1,5 m entfernt ist. Sie würfelt Konstitution gegen 13. Misslungen: 3W6 Kälteschaden, und du kannst sie bis zu 4,5 m wegstoßen, außer sie ist riesig. Geschafft: nichts passiert. Es endet vorzeitig, wenn du handlungsunfähig wirst.' },
     { n:'Zorn des Meeres fortsetzen', s:'Nochmal 3W6 Kälteschaden, solange die Gischt da ist.', x:'In jedem weiteren Zug kannst du wieder eine Kreatur neben dir wählen. Sie würfelt Konstitution gegen 13. Kostet keine neue Anwendung.' },
     { n:'Flammen erzeugen', s:'Licht in der Hand, danach als Aktion werfen.', open:'flame' }
   ],
-  re: [],
+  re: [
+    { n:'Tintenwolke als Krake', en:'Ink Cloud', s:'Unter Wasser: Tinte spritzen und wegschwimmen.', x:'Nur in Krakengestalt und nur unter Wasser, einmal am Tag. Beendet eine Kreatur ihren Zug direkt neben dir, hüllst du dich in Tinte und schwimmst sofort bis zu 9 m weg. In der Wolke sieht eine Minute lang niemand etwas. Starke Strömung löst sie auf.' }
+  ],
   free: []   // Merkmale, die weder Aktion noch Bonusaktion noch Reaktion kosten
 };
 
@@ -239,14 +244,14 @@ const WHEN = [
   ['Mehrere Gegner bedrängen mich', 'Donnerwoge stößt sie weg', 'wave'],
   ['Ein Freund liegt bei 0 TP', 'Wunden heilen, er steht sofort wieder', 'cure'],
   ['Wir müssen fliehen', 'Nebelwolke zwischen euch und die Gegner', 'fog'],
-  ['Ich will heimlich spähen', 'Als Ratte oder Spinne hineinschleichen', 'shape']
+  ['Ich will heimlich spähen', 'Als Krake im Wasser, als Frosch an Land', 'shape']
 ];
 
 // Attribut, Modifikator, [Name, fertiger Wert, wofür, 1 = geübt]. Alle 18 Fertigkeiten und 6 Rettungswürfe müssen drinstehen.
 const SKILLS = [
   ['Weisheit 16', 3, [['Wahrnehmung', 5, 'Etwas sehen, hören oder riechen', 1], ['Heilkunde', 5, 'Sterbende stabilisieren, Krankheiten erkennen', 1], ['Motiv erkennen', 3, 'Merken, ob jemand lügt'], ['Mit Tieren umgehen', 3, 'Tiere beruhigen und lenken'], ['Überlebenskunst', 3, 'Spuren lesen, Nahrung finden']]],
   ['Intelligenz 16', 3, [['Naturkunde', 8, 'Pflanzen, Tiere, Wetter', 1], ['Arkane Kunde', 6, 'Wissen über Magie'], ['Geschichte', 3, 'Wissen über früher'], ['Nachforschungen', 3, 'Hinweise finden und kombinieren'], ['Religion', 3, 'Götter, Rituale, Symbole']]],
-  ['Geschicklichkeit 16', 3, [['Akrobatik', 3, 'Balancieren, Saltos, sich befreien'], ['Fingerfertigkeit', 3, 'Taschendiebstahl, Tricks mit den Händen'], ['Heimlichkeit', 3, 'Schleichen und verstecken']]],
+  ['Geschicklichkeit 16', 3, [['Akrobatik', 3, 'Balancieren, Saltos, sich befreien'], ['Fingerfertigkeit', 3, 'Taschendiebstahl, Tricks mit den Händen'], ['Heimlichkeit', 2, 'Schleichen und verstecken. Als Krake: +6']]],
   ['Charisma 14', 2, [['Überzeugen', 2, 'Leute ehrlich für etwas gewinnen, verhandeln'], ['Täuschen', 2, 'Lügen, bluffen, sich verkleiden'], ['Auftreten', 2, 'Musik und Schauspiel'], ['Einschüchtern', 2, 'Drohen und unter Druck setzen']]],
   ['Stärke 12', 1, [['Athletik', 1, 'Klettern, springen, schwimmen']]],
   ['Rettungswürfe', null, [['Weisheit', 5, 'Bezauberung widerstehen, dabei mit Vorteil', 1], ['Intelligenz', 5, '', 1], ['Geschicklichkeit', 3, 'Feuerbällen und Fallen ausweichen'], ['Charisma', 2, ''], ['Stärke', 1, ''], ['Konstitution', -1, 'Gift aushalten, Konzentration halten']]]
@@ -254,10 +259,10 @@ const SKILLS = [
 
 const FEATURES = [
   ['Tiergestalt', 'Bonusaktion, zweimal. Eine kurze Rast gibt eine Anwendung zurück, eine lange alle. Nach einer langen Rast darfst du eines deiner vier Tiere gegen ein anderes tauschen.'],
-  ['Als Wolf', 'Rüstungsklasse 12, Bewegung 12 m, Dunkelsicht 18 m. Biss: W20+4, 1W6+2 Schaden, und ein Ziel bis Menschengröße fällt um. Vorteil, wenn ein Freund neben dem Ziel steht. Dein Tier für den Kampf.'],
-  ['Als Reitpferd', 'Rüstungsklasse 11, Bewegung 18 m, groß. Huftritt: W20+5, 1W8+3 Schaden. Dein Tier für lange Strecken, auch mit Reiter.'],
-  ['Als Ratte', 'Rüstungsklasse 10, Bewegung und Klettern 6 m, winzig, Dunkelsicht 9 m. Läufst du von Gegnern weg, dürfen sie nicht nach dir schlagen. Dein Tier zum Spähen.'],
-  ['Als Spinne', 'Rüstungsklasse 12, Bewegung und Klettern 6 m, winzig, Dunkelsicht 9 m. Du kletterst ohne Wurf an Wänden und Decken. Heimlichkeit W20+4. Netze halten dich nicht auf.'],
+  ['Als Würgeschlange', 'Rüstungsklasse 13, Bewegung und Schwimmen 9 m, groß, Blindsicht 3 m. Heimlichkeit W20+4. Biss: W20+4, 1W8+2 Schaden. Oder umschlingen: Stärke gegen 12, sonst 3W4 Schaden und gepackt. Unter Wasser musst du die Luft anhalten. Dein Tier für den Kampf.'],
+  ['Als Riesenkrebs', 'Rüstungsklasse 15, Bewegung und Schwimmen 9 m, mittelgroß, Blindsicht 9 m. Heimlichkeit W20+3. Du atmest an Land und unter Wasser. Zange: W20+3, 1W6+1 Schaden, und das Ziel ist gepackt. Dein Tier mit dem besten Schutz.'],
+  ['Als Riesenfrosch', 'Rüstungsklasse 11, Bewegung und Schwimmen 9 m, mittelgroß, Dunkelsicht 9 m. Heimlichkeit W20+4. Du atmest an Land und unter Wasser. Du springst 6 m weit und 3 m hoch, auch aus dem Stand. Biss: W20+3, 1W6+2 Schaden, und das Ziel ist gepackt. Kleine Ziele kannst du verschlingen.'],
+  ['Als Krake', 'Rüstungsklasse 12, Schwimmen 9 m, an Land nur 1,5 m, klein, Dunkelsicht 9 m. Heimlichkeit W20+6. Du atmest nur unter Wasser und passt durch Spalten von 2,5 cm. Tentakel: W20+4, 1 Schaden. Dazu einmal am Tag die Tintenwolke. Dein Tier zum Spähen unter Wasser.'],
   ['Zorn des Meeres', 'Kostet eine Anwendung Tiergestalt. 10 Minuten lang kannst du jede Runde mit der Bonusaktion eine Kreatur neben dir angreifen: Konstitution gegen 13, sonst 3W6 Kälteschaden und bis zu 4,5 m wegstoßen.'],
   ['Wilder Gefährte', 'Du rufst einen Tiergeist. Kostet einen Zauberplatz oder eine Anwendung Tiergestalt. Er verschwindet nach deiner nächsten langen Rast.'],
   ['Zauber des Ozeans', 'Kältestrahl, Donnerwoge, Nebelwolke, Windstoß und Zerbersten hast du immer bereit.'],
